@@ -76,7 +76,7 @@
         text = days === 1 ? 'Last day of the offer.' : days + ' days left in the offer.';
       } else {
         left = 0;
-        text = 'The offer is over. It ran to the end of 31 December 2026.';
+        text = 'The offer ran to the end of 31 December 2026 and is now over.';
       }
       pie.setAttribute('d', wedge(left));
       caption.textContent = text;
@@ -161,7 +161,7 @@
       } else if (state === 'full') {
         show('Foundation is full. All 100 places have been taken. You can still subscribe at the same price, without the price lock.', true);
       } else if (state === 'closed') {
-        show('Foundation has closed. It ran to the end of 31 December 2026.');
+        show('Foundation ran to the end of 31 December 2026 and is now closed.');
       } else {
         line.hidden = true;
       }
