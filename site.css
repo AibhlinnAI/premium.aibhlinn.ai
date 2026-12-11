@@ -485,3 +485,7 @@ p.premium-title{ font-weight:700; line-height:1.2; letter-spacing:-.012em; }
 /* This site only: the sale terms (GST, who sells, the offer's end) are
    reading text too, so they are no smaller than 1rem either. */
 .tax, .small, .launch-caption{ font-size:1rem; }
+/* The free-trial rule on the sale page: a lead and a short list. */
+.trial p{ margin:0 0 .5em; }
+.trial .card-list{ margin:.2em 0 .6em; }
+.trial strong{ color:var(--heading); }
