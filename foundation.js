@@ -27,9 +27,9 @@
      The instants are fixed in UTC, so the result does not depend on the
      visitor's time zone. START is Adelaide midnight (+10:30). END is
      noon UTC on 1 January 2027, the end of 31 December in the last time
-     zone on Earth, so the page's dates carry no time zone. END is also
-     the instant Foundation closes (FOUNDATION_CLOSES below) and
-     OFFER_CLOSES in premium.js.
+     zone on Earth, so the page's dates carry no time zone. END is the
+     same instant as OFFER_CLOSES in premium.js. Foundation has no
+     closing date.
      Without this script the page keeps the full pie and the caption
      written in the markup. Once the offer is over the hook and its
      condition come down, so the card never invites anyone to an offer
@@ -102,7 +102,6 @@
        nothing about the visitor and never a session. Anything but a
        well-formed answer is null, and null never shows a number. */
     /* foundation-status:begin */
-    var FOUNDATION_CLOSES = Date.UTC(2027, 0, 1, 12, 0); // end of 31 Dec 2026 at UTC-12
     function readFoundation(waitMs) {
       var cfg = CFG;
       if (!cfg.isConfigured || !window.fetch) return Promise.resolve(null);
@@ -128,13 +127,13 @@
         .catch(function () { return null; })
         .then(function (s) { if (timer) clearTimeout(timer); return s; });
     }
-    /* 'open' | 'full' | 'closed' | 'unknown'. Zero left is never 'open',
-       and nothing is 'open' once this device's clock is past the closing
-       instant, whatever the server said. The clock can only close. */
-    function foundationState(s, now) {
-      if (!s) return now >= FOUNDATION_CLOSES ? 'closed' : 'unknown';
+    /* 'open' | 'full' | 'closed' | 'unknown'. Zero left is never 'open'.
+       Foundation has no closing date (Mal, 27 Dec 2026): places run out,
+       time does not, so no clock is read here. */
+    function foundationState(s) {
+      if (!s) return 'unknown';
       if (s.left === 0) return 'full';
-      if (!s.open || now >= FOUNDATION_CLOSES) return 'closed';
+      if (!s.open) return 'closed';
       return 'open';
     }
     /* foundation-status:end */
@@ -155,13 +154,13 @@
     }
 
     function render(s) {
-      var state = foundationState(s, Date.now());
+      var state = foundationState(s);
       if (state === 'open') {
         show(s.left + ' of 100 places ' + (s.left === 1 ? 'is' : 'are') + ' left.');
       } else if (state === 'full') {
         show('Foundation is full. All 100 places have been taken. You can still subscribe at the same price, without the price lock.', true);
       } else if (state === 'closed') {
-        show('Foundation ran to the end of 31 December 2026 and is now closed.');
+        show('Foundation is closed.');
       } else {
         line.hidden = true;
       }
