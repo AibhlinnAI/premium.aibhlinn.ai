@@ -56,8 +56,8 @@ to Pie Timers confirms their email again here.
 ## Dates on this page
 
 `index.html` and `premium.js` (`OFFER_CLOSES`, 2027-01-01T12:00:00Z) carry the
-launch-offer dates. So do `foundation.html` and `foundation.js` (`START`, `END`
-and `FOUNDATION_CLOSES`). This site belongs on the "launch dates live in several
+launch-offer dates. So do `foundation.html` and `foundation.js` (`START`, `END`).
+Foundation has no closing date (Mal, 27 Dec 2026). This site belongs on the "launch dates live in several
 places" list in `pie-timers-app/CLAUDE.md`: if a date moves there, move it
 here too.
 
